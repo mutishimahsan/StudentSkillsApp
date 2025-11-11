@@ -1,0 +1,44 @@
+<div class="container">
+  <h3 class="text-center my-3">Student Table</h3>
+  <button class="btn btn-primary mb-2" (click)="openAddStudent()">Add Student</button>
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Student Name</th>
+        <th scope="col">Phone</th>
+        <th scope="col">Skill</th>
+        <th scope="col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of students">
+        <td scope="row">{{student.id}}</td>
+        <td>{{student.studentName}}</td>
+        <td>{{student.studentPhone}}</td>
+        <td>{{student.skill?.skillName}}</td>
+        <td>
+          <button class="btn btn-sm btn-warning" (click)="openEditStudent(student)">Edit</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteStudent(student.id)">Delete</button>
+        </td>
+      </tr>
+  </table>
+
+  <nav *ngIf="totalCount > pageSize" class="d-flex justify-content-center mt-3">
+    <ul class="pagination">
+      <li class="page-item" [class.disabled]="pageNumber === 1">
+        <button class="page-link" (click)="onPageChange(pageNumber - 1)">Previous</button>
+      </li>
+
+      <li class="page-item" *ngFor="let page of totalPages" [class.active]="page === pageNumber">
+        <button class="page-link" (click)="onPageChange(page)">
+          {{ page }}
+        </button>
+      </li>
+
+      <li class="page-item" [class.disabled]="pageNumber === totalPages.length">
+        <button class="page-link" (click)="onPageChange(pageNumber + 1)">Next</button>
+      </li>
+    </ul>
+  </nav>
+</div>

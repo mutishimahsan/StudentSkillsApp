@@ -1,0 +1,8 @@
+.nav-link.active {
+  background-color: #0d6efd;
+}
+
+.sidebar-active {
+  background-color: #0d6efd; /* Bootstrap primary */
+  color: white !important;
+}

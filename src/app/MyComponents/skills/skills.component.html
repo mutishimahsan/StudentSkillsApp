@@ -1,0 +1,41 @@
+<div class="container">
+  <h3 class="text-center my-3">Skills Table</h3>
+  <button class="btn btn-primary mb-2" (click)="openAddSkill()">Add Skill</button>
+  <table class="table">
+    <thead>
+      <tr>
+        <th class="col">Skill ID</th>
+        <th class="col">Skill Name</th>
+        <th class="col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let skill of skills">
+        <td>{{skill.id}}</td>
+        <td>{{skill.skillName}}</td>
+        <td>
+          <button class="btn btn-sm btn-warning" (click)="openEditSkill(skill)">Edit</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteSkill(skill.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <nav *ngIf="totalItems > pageSize" class="d-flex justify-content-center mt-3">
+    <ul class="pagination">
+      <li class="page-item" [class.disabled]="currentPage === 1">
+        <button class="page-link" (click)="goToPage(currentPage - 1)">Previous</button>
+      </li>
+
+      <li class="page-item" *ngFor="let page of totalPages" [class.active]="page === currentPage">
+        <button class="page-link" (click)="goToPage(page)">
+          {{ page }}
+        </button>
+      </li>
+
+      <li class="page-item" [class.disabled]="currentPage === totalPages.length">
+        <button class="page-link" (click)="goToPage(currentPage + 1)">Next</button>
+      </li>
+    </ul>
+  </nav>
+</div>

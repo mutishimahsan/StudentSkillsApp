@@ -1,0 +1,35 @@
+<div class="d-flex flex-column flex-shrink-0 p-3 text-white bg-dark" style="width: 250px; height: 100vh;">
+  <a class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+    <span class="fs-4">Menu</span>
+  </a>
+  <hr>
+  <ul class="nav nav-pills flex-column mb-auto">
+    <li class="nav-item" *ngIf="authService.isAdmin()">
+      <a 
+        routerLink="students"
+        routerLinkActive="sidebar-active"
+        [routerLinkActiveOptions]="{ exact: false }"
+        class="nav-link text-white">
+        Students
+      </a>
+    </li>
+    <li>
+      <a 
+        routerLink="skills"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: false }"
+        class="nav-link text-white">
+        Skills
+      </a>
+    </li>
+    <li>
+      <a 
+      class="nav-link text-white"
+      routerLink="courses"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: false }">
+      Courses
+    </a>
+    </li>
+  </ul>
+</div>
